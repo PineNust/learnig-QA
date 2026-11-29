@@ -13,14 +13,10 @@
         {
           "listen": "test",
           "script": {
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {\r",
-              "    pm.response.to.have.status(200);\r",
-              "});"
-            ],
             "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+            ]
           }
         }
       ],
@@ -28,15 +24,11 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://api.qasandbox.org/api/mythology?category=all&sort=asc",
-          "protocol": "https",
+          "raw": "{{base_url}}/mythology?category=all&sort=asc",
           "host": [
-            "api",
-            "qasandbox",
-            "org"
+            "{{base_url}}"
           ],
           "path": [
-            "api",
             "mythology"
           ],
           "query": [
@@ -71,7 +63,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"username\": \"hercules_700\",\r\n  \"password\": \"secure_pass\"\r\n}",
+          "raw": "{\r\n  \"username\": \"Бобик_01\",\r\n  \"password\": \"123\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -79,15 +71,11 @@
           }
         },
         "url": {
-          "raw": "https://api.qasandbox.org/api/register",
-          "protocol": "https",
+          "raw": "{{base_url}}/register",
           "host": [
-            "api",
-            "qasandbox",
-            "org"
+            "{{base_url}}"
           ],
           "path": [
-            "api",
             "register"
           ]
         }
@@ -112,7 +100,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"username\": \"hercules_700\",\r\n  \"password\": \"secure_pass\"\r\n}",
+          "raw": "{\r\n  \"username\": \"Бобик_01\",\r\n  \"password\": \"123\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -120,15 +108,11 @@
           }
         },
         "url": {
-          "raw": "https://api.qasandbox.org/api/login",
-          "protocol": "https",
+          "raw": "{{base_url}}/login",
           "host": [
-            "api",
-            "qasandbox",
-            "org"
+            "{{base_url}}"
           ],
           "path": [
-            "api",
             "login"
           ]
         }
@@ -141,15 +125,10 @@
         {
           "listen": "test",
           "script": {
-            "exec": [
-              "pm.test(\"Имя = Бобик\", function () {\r",
-              "    var jsonData = pm.response.json();\r",
-              "    pm.expect(jsonData.name).to.eql(\"Бобик\");\r",
-              "});"
-            ],
             "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "exec": [
+              "pm.test(\"Имя = Бобик\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.name).to.eql(\"Бобик\");\r\n});"
+            ]
           }
         }
       ],
@@ -166,15 +145,11 @@
           }
         },
         "url": {
-          "raw": "https://api.qasandbox.org/api/mythology",
-          "protocol": "https",
+          "raw": "{{base_url}}/mythology",
           "host": [
-            "api",
-            "qasandbox",
-            "org"
+            "{{base_url}}"
           ],
           "path": [
-            "api",
             "mythology"
           ]
         }
@@ -207,17 +182,13 @@
           }
         },
         "url": {
-          "raw": "https://api.qasandbox.org/api/mythology/77",
-          "protocol": "https",
+          "raw": "{{base_url}}/mythology/85",
           "host": [
-            "api",
-            "qasandbox",
-            "org"
+            "{{base_url}}"
           ],
           "path": [
-            "api",
             "mythology",
-            "77"
+            "85"
           ]
         }
       },
@@ -231,7 +202,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Response time is less than 200ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(200);\r\n});"
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
             ]
           }
         }
@@ -249,17 +220,13 @@
           }
         },
         "url": {
-          "raw": "https://api.qasandbox.org/api/mythology/77",
-          "protocol": "https",
+          "raw": "{{base_url}}/mythology/85",
           "host": [
-            "api",
-            "qasandbox",
-            "org"
+            "{{base_url}}"
           ],
           "path": [
-            "api",
             "mythology",
-            "77"
+            "85"
           ]
         }
       },
@@ -291,13 +258,42 @@
           }
         },
         "url": {
-          "raw": "{{base_url}}/mythology/77",
+          "raw": "{{base_url}}/mythology/85",
           "host": [
             "{{base_url}}"
           ],
           "path": [
             "mythology",
-            "77"
+            "85"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "404 Not Found - Персонаж не найден",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/mythology/85",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "mythology",
+            "85"
           ]
         }
       },
@@ -309,7 +305,7 @@
     "bearer": [
       {
         "key": "token",
-        "value": "{{json_web_token_06p9}}",
+        "value": "{{json_web_token_1beu}}",
         "type": "string"
       }
     ]
@@ -340,48 +336,8 @@
   ],
   "variable": [
     {
-      "key": "json_web_token_0pl9",
-      "secret": true,
-      "source": {
-        "provider": "postman",
-        "postman": {
-          "type": "cloud",
-          "secretId": "537a25b4-3812-4f4b-9cd1-f92a1b3b92b8",
-          "vaultId": "89242507-e690-4218-8792-443a663818ca"
-        }
-      }
-    },
-    {
-      "key": "json_web_token_0st8",
-      "secret": true,
-      "source": {
-        "provider": "postman",
-        "postman": {
-          "type": "cloud",
-          "secretId": "ece60e59-2184-4162-8658-887c8a70cfea",
-          "vaultId": "89242507-e690-4218-8792-443a663818ca"
-        }
-      }
-    },
-    {
       "key": "base_url",
       "value": ""
-    },
-    {
-      "key": "json_web_token_1bab",
-      "secret": true,
-      "source": {
-        "provider": "postman",
-        "postman": {
-          "type": "cloud",
-          "secretId": "4013c1fe-d975-44f4-91b8-bbe35aee69c4",
-          "vaultId": "89242507-e690-4218-8792-443a663818ca"
-        }
-      }
-    },
-    {
-      "key": "json_web_token_06p9",
-      "secret": true
     },
     {
       "key": "json_web_token_06p9",
