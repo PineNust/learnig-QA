@@ -1,0 +1,391 @@
+{
+  "info": {
+    "_postman_id": "778bda40-20c2-4d81-ab94-f79d9d725a3a",
+    "name": "Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54426543",
+    "_collection_link": "https://go.postman.co/collection/54426543-778bda40-20c2-4d81-ab94-f79d9d725a3a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "200 Ok - получить список всех сущностей",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.qasandbox.org/api/mythology?category=all&sort=asc",
+          "protocol": "https",
+          "host": [
+            "api",
+            "qasandbox",
+            "org"
+          ],
+          "path": [
+            "api",
+            "mythology"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "all"
+            },
+            {
+              "key": "sort",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "201 Created - Регистрация",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"hercules_700\",\r\n  \"password\": \"secure_pass\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.qasandbox.org/api/register",
+          "protocol": "https",
+          "host": [
+            "api",
+            "qasandbox",
+            "org"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Ok - Авторизация",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"hercules_700\",\r\n  \"password\": \"secure_pass\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.qasandbox.org/api/login",
+          "protocol": "https",
+          "host": [
+            "api",
+            "qasandbox",
+            "org"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "201 Created - Создание сущности",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Имя = Бобик\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.name).to.eql(\"Бобик\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Бобик\",\r\n  \"category\": \"dog\",\r\n  \"desc\": \"Хороший мальчик\",\r\n  \"img\": \"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkBrEU3EXqgCgwh-qSr2Goo1XJfd_wgy9dcA9wP4omcJYmBX3ZgG_xR4SO&s=10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.qasandbox.org/api/mythology",
+          "protocol": "https",
+          "host": [
+            "api",
+            "qasandbox",
+            "org"
+          ],
+          "path": [
+            "api",
+            "mythology"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200  Ok - Полное обновление сущности",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Шарик\",\r\n  \"category\": \"dog\",\r\n  \"desc\": \"Очень хороший мальчик\",\r\n  \"img\": \"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkBrEU3EXqgCgwh-qSr2Goo1XJfd_wgy9dcA9wP4omcJYmBX3ZgG_xR4SO&s=10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.qasandbox.org/api/mythology/77",
+          "protocol": "https",
+          "host": [
+            "api",
+            "qasandbox",
+            "org"
+          ],
+          "path": [
+            "api",
+            "mythology",
+            "77"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200  Ok - Частичное обновление сущности",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response time is less than 200ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(200);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"category\": \"super dog\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.qasandbox.org/api/mythology/77",
+          "protocol": "https",
+          "host": [
+            "api",
+            "qasandbox",
+            "org"
+          ],
+          "path": [
+            "api",
+            "mythology",
+            "77"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "204 - Удаление сущности",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {\r\n    pm.response.to.have.status(204);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/mythology/77",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "mythology",
+            "77"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{json_web_token_06p9}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          ""
+        ],
+        "packages": {},
+        "requests": {},
+        "type": "text/javascript"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          ""
+        ],
+        "packages": {},
+        "requests": {},
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0pl9",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "cloud",
+          "secretId": "537a25b4-3812-4f4b-9cd1-f92a1b3b92b8",
+          "vaultId": "89242507-e690-4218-8792-443a663818ca"
+        }
+      }
+    },
+    {
+      "key": "json_web_token_0st8",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "cloud",
+          "secretId": "ece60e59-2184-4162-8658-887c8a70cfea",
+          "vaultId": "89242507-e690-4218-8792-443a663818ca"
+        }
+      }
+    },
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_1bab",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "cloud",
+          "secretId": "4013c1fe-d975-44f4-91b8-bbe35aee69c4",
+          "vaultId": "89242507-e690-4218-8792-443a663818ca"
+        }
+      }
+    },
+    {
+      "key": "json_web_token_06p9",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_06p9",
+      "secret": true
+    }
+  ]
+}

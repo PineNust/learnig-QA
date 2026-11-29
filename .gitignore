@@ -1,2 +1,4 @@
 dev.postman_environment.json
 .env
+postman/
+.postman/
