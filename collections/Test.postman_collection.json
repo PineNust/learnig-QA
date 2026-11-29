@@ -305,7 +305,7 @@
     "bearer": [
       {
         "key": "token",
-        "value": "{{json_web_token_1beu}}",
+        "value": "{{Token}}",
         "type": "string"
       }
     ]
@@ -337,11 +337,11 @@
   "variable": [
     {
       "key": "base_url",
-      "value": ""
+      "value": "https://api.qasandbox.org/api"
     },
     {
-      "key": "json_web_token_06p9",
-      "secret": true
+      "key": "Token",
+      "value": ""
     }
   ]
 }
