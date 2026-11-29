@@ -1,6 +1,6 @@
 # Learning QA: тестирование REST API в Postman
 
-Учебный проект по тестированию REST API на публичной песочнице [api.qasandbox.org](https://api.qasandbox.org/api). В репозитории лежат коллекция запросов с автотестами, окружение Postman и описание тест-кейсов.
+Учебный проект по тестированию REST API на публичной песочнице [api.qasandbox.org](https://api.qasandbox.org/swagger/#/Entities/delete_mythology__id_). В репозитории лежат коллекция запросов с автотестами, окружение Postman и описание тест-кейсов.
 
 ## Что проверяется
 - Регистрация и авторизация пользователя по токену (Bearer)
